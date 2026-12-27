@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start file-based routes for AdoptMe pages; shared navigation and demo context live around the root Outlet to preserve session state during navigation.
+- Demo roles and mock data use an in-memory React context, never real access control; no credentials or personal production data are part of this simulation.
+- Pet media references use Lovable CDN asset pointers, keeping binary media outside source control.

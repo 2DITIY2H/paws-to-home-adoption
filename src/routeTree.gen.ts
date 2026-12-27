@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdopsiRouteImport } from './routes/adopsi'
+import { Route as PanduanRouteImport } from './routes/panduan'
+import { Route as HewanIdRouteImport } from './routes/hewan.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdopsiRoute = AdopsiRouteImport.update({
+  id: '/adopsi',
+  path: '/adopsi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanduanRoute = PanduanRouteImport.update({
+  id: '/panduan',
+  path: '/panduan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HewanIdRoute = HewanIdRouteImport.update({
+  id: '/hewan/$id',
+  path: '/hewan/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/adopsi': typeof AdopsiRoute
+  '/panduan': typeof PanduanRoute
+  '/hewan/$id': typeof HewanIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/adopsi': typeof AdopsiRoute
+  '/panduan': typeof PanduanRoute
+  '/hewan/$id': typeof HewanIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/adopsi': typeof AdopsiRoute
+  '/panduan': typeof PanduanRoute
+  '/hewan/$id': typeof HewanIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/admin' | '/adopsi' | '/panduan' | '/hewan/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/admin' | '/adopsi' | '/panduan' | '/hewan/$id'
+  id: '__root__' | '/' | '/admin' | '/adopsi' | '/panduan' | '/hewan/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AdopsiRoute: typeof AdopsiRoute
+  PanduanRoute: typeof PanduanRoute
+  HewanIdRoute: typeof HewanIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adopsi': {
+      id: '/adopsi'
+      path: '/adopsi'
+      fullPath: '/adopsi'
+      preLoaderRoute: typeof AdopsiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panduan': {
+      id: '/panduan'
+      path: '/panduan'
+      fullPath: '/panduan'
+      preLoaderRoute: typeof PanduanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hewan/$id': {
+      id: '/hewan/$id'
+      path: '/hewan/$id'
+      fullPath: '/hewan/$id'
+      preLoaderRoute: typeof HewanIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AdopsiRoute: AdopsiRoute,
+  PanduanRoute: PanduanRoute,
+  HewanIdRoute: HewanIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
